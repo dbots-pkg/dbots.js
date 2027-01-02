@@ -60,6 +60,7 @@ describe('ClientFiller module', () => {
       expect(getClientFiller('discord.js', {})).toBeInstanceOf(ClientFiller)
       expect(getClientFiller('eris', {})).toBeInstanceOf(ClientFiller)
       expect(getClientFiller('paracord', {})).toBeInstanceOf(ClientFiller)
+      expect(getClientFiller('atsomeone', {})).toBeInstanceOf(ClientFiller)
     })
   })
 })

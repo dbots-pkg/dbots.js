@@ -6,6 +6,12 @@ import { Collection } from '@discordjs/collection'
 const clientsDir = path.join(__dirname, '../../../src/Interface/Clients')
 
 const fakeClients = {
+  AtSomeone: [
+    {
+      fetchApplication: async () => ({ guildCount: 123 }),
+      user: { id: 'abc' }
+    }
+  ],
   Discordie: [
     {
       Guilds: {
@@ -81,8 +87,13 @@ const fakeClients = {
     }
   ]
 }
-const noVoiceFillers: (keyof typeof fakeClients)[] = ['Paracord']
-const noShardFillers: (keyof typeof fakeClients)[] = ['Eris', 'Paracord']
+const noUserFillers: (keyof typeof fakeClients)[] = ['AtSomeone']
+const noVoiceFillers: (keyof typeof fakeClients)[] = ['AtSomeone', 'Paracord']
+const noShardFillers: (keyof typeof fakeClients)[] = [
+  'AtSomeone',
+  'Eris',
+  'Paracord'
+]
 
 fs.readdirSync(clientsDir).forEach((file) => {
   const fileName = path.parse(file).name as keyof typeof fakeClients
@@ -99,11 +110,17 @@ fs.readdirSync(clientsDir).forEach((file) => {
 
         describe(name, () => {
           describe('count getters', () => {
-            test(`userCount should be ${eType ?? 'a number'}`, () => {
-              expect(typeof c.userCount).toBe(eType ?? 'number')
-            })
-            test(`serverCount should be ${eType ?? 'a number'}`, () => {
-              expect(typeof c.serverCount).toBe(eType ?? 'number')
+            if (!noUserFillers.includes(fileName))
+              test(`userCount should be ${eType ?? 'a number'}`, () => {
+                expect(typeof c.userCount).toBe(eType ?? 'number')
+              })
+            else
+              test(`userCount should always be undefined`, () => {
+                expect(typeof c.userCount).toBe('undefined')
+              })
+
+            test(`serverCount should be ${eType ?? 'a number'}`, async () => {
+              expect(typeof (await c.serverCount)).toBe(eType ?? 'number')
             })
 
             if (!noVoiceFillers.includes(fileName))

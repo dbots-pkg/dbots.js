@@ -114,6 +114,7 @@ export type ServiceKey = string
  * * discordie
  * * eris
  * * paracord
+ * * atsomeone
  */
 export type Library =
   | 'discord.js'
@@ -121,6 +122,7 @@ export type Library =
   | 'discordie'
   | 'eris'
   | 'paracord'
+  | 'atsomeone'
 
 /**
  * Type of function to set for handlers
