@@ -25,7 +25,7 @@ export class ClientFiller {
   }
 
   /** Gets the amount of servers the bot has cached. */
-  get serverCount(): number | undefined {
+  get serverCount(): number | undefined | Promise<number | undefined> {
     return 0
   }
 
@@ -57,6 +57,11 @@ export function getClientFiller(
   if (!client) throw new Error('No client was provided!')
 
   switch (libraryName) {
+    case 'atsomeone': {
+      return new (require('./Clients/AtSomeone')
+        .default as typeof ClientFiller)(client)
+    }
+
     case 'discordie': {
       return new (require('./Clients/Discordie')
         .default as typeof ClientFiller)(client)

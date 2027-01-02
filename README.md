@@ -65,6 +65,7 @@ yarn add ssh://github.com/dbots-pkg/dbots.js#master
 | qeled                             | [![npm](static/npm.png)](https://npm.im/discordie) [![GitHub](static/github.png)](https://github.com/qeled/discordie) discordie        |
 | abalabahaha                       | [![npm](static/npm.png)](https://npm.im/eris) [![GitHub](static/github.png)](https://github.com/abalabahaha/eris) eris                 |
 | Lando                             | [![npm](static/npm.png)](https://npm.im/paracord) [![GitHub](static/github.png)](https://github.com/paracordjs/paracord) paracord      |
+| k0d13                             | [![npm](static/npm.png)](https://npm.im/atsomeone) [![GitHub](static/github.png)](https://github.com/k0d13/at) @someone                |
 
 ## Supported Services
 

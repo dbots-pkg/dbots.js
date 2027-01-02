@@ -108,7 +108,9 @@ export class Poster {
     if (!this.options.clientLibrary)
       throw new DBotsError('UNKNOWN_CLIENT', 'server')
 
-    return Promise.resolve(this.clientFiller?.serverCount || 0)
+    return Promise.resolve(this.clientFiller?.serverCount).then(
+      (count) => count || 0
+    )
   }
 
   /**

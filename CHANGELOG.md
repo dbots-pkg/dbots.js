@@ -9,6 +9,10 @@ You can see the docs for every version at [here](https://dbots.js.org/#/docs).
 
 ## [Unreleased]
 
+### Added:
+
+- Support for [@someone](https://at.js.org/someone) clients
+
 ## [11.0.0] - 2022-01-19
 
 ### Removed:
